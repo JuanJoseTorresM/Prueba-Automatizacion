@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from flask_wtf import CSRFProtect
 # para manejar variables de entorno y funciones decoradoras
 import os
+from datetime import timedelta
 from functools import wraps # para crear funciones decoradoras. wrasps mantiene el nombre y docstring de la función original
 # importamos el formulario seguro desde forms.py
 # nuestro formulario seguro con reCAPTCHA
@@ -25,6 +26,7 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.getenv("SESSION_COOKIE_SECURE", "false").lower() == "true",
+    PERMANENT_SESSION_LIFETIME=timedelta(minutes=int(os.getenv("SESSION_LIFETIME_MINUTES", "30"))),
 )
 
 csrf = CSRFProtect(app)
