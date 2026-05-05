@@ -29,6 +29,9 @@ pip install -r requirements.txt
   - RECAPTCHA_SITE_KEY=tu_clave_publica
   - RECAPTCHA_SECRET_KEY=tu_clave_privada
 
+  Puedes copiar el archivo de ejemplo:
+  - copy .env.example .env
+
 -------------------------
 
 
