@@ -107,6 +107,11 @@ def perfil():
 def reportes():
     return render_template("reportes.html", data=session.get("payload")) # pasamos los datos de sesión al template con data=session.get("payload")
 
+
+@app.route("/healthz")
+def healthz():
+    return {"status": "ok", "app": "recaptcha_v2"}, 200
+
 # ----------------- Captchas personalizados -----------------
 @app.route("/captcha_math", methods=["GET", "POST"])  # suma/resta simple
 def captcha_math():
