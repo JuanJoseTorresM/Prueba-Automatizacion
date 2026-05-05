@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Captcha Matemático{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-body">
+        <h3 class="mb-3">Complete el captcha matemático</h3>
+        <p>Resuelve: <strong>{{ data.a }} {{ data.op }} {{ data.b }}</strong></p>
+
+        <form method="POST">
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.nombre.id }}">{{ form.nombre.label }}</label>
+            {{ form.nombre(class="form-control", id=form.nombre.id) }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.correo.id }}">{{ form.correo.label }}</label>
+            {{ form.correo(class="form-control", id=form.correo.id) }}
+          </div>
+
+          <div class="mb-3">
+            <label for="respuesta" class="form-label">Respuesta</label>
+            {{ form.respuesta(class="form-control", id=form.respuesta.id, placeholder="Ingrese la respuesta numérica") }}
+          </div>
+          <div class="d-grid">{{ form.submit(class="btn btn-primary") }}</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
