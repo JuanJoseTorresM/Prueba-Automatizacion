@@ -71,6 +71,14 @@ def flash_form_errors(form):
             flash(f"{label}: {err}", "danger")
 
 
+def get_payload():
+    return session.get("payload", {})
+
+
+def render_protected_template(template_name):
+    return render_template(template_name, data=get_payload())
+
+
 @app.route("/", methods=["GET", "POST"]) # ruta principal con métodos GET y POST para el formulario 
 def index():
     if request.method == "GET" and session.get("verified"):
@@ -106,17 +114,17 @@ def exito():
 @app.route("/dashboard") # ruta protegida para el dashboard
 @verified_required
 def dashboard():
-    return render_template("dashboard.html", data=session.get("payload")) # pasamos los datos de sesión al template con data=session.get("payload")
+    return render_protected_template("dashboard.html")
 
 @app.route("/perfil") # ruta protegida para el perfil
 @verified_required
 def perfil():
-    return render_template("perfil.html", data=session.get("payload")) # pasamos los datos de sesión al template con data=session.get("payload")
+    return render_protected_template("perfil.html")
 
 @app.route("/reportes") # ruta protegida para reportes
 @verified_required
 def reportes():
-    return render_template("reportes.html", data=session.get("payload")) # pasamos los datos de sesión al template con data=session.get("payload")
+    return render_protected_template("reportes.html")
 
 
 @app.route("/healthz")
