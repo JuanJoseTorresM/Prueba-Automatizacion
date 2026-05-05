@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 # para proteger formularios contra CSRF
 from flask_wtf import CSRFProtect
 # para manejar variables de entorno y funciones decoradoras
+import logging
 import os
 from functools import wraps # para crear funciones decoradoras. wrasps mantiene el nombre y docstring de la función original
 # importamos el formulario seguro desde forms.py
@@ -46,6 +47,10 @@ def verified_required(view_func): # función decoradora para proteger rutas que 
 # -----------------------------------------------------
 
 
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
+
+
 def build_payload(form):
     return {
         "nombre": form.nombre.data.strip(),
@@ -59,6 +64,13 @@ def verify_session(form):
     session["verified"] = True
 
 
+def flash_form_errors(form):
+    for field, errors in form.errors.items():
+        label = getattr(getattr(form, field), "label", field).text if hasattr(getattr(form, field), "label") else field
+        for err in errors:
+            flash(f"{label}: {err}", "danger")
+
+
 @app.route("/", methods=["GET", "POST"]) # ruta principal con métodos GET y POST para el formulario 
 def index():
     if request.method == "GET" and session.get("verified"):
@@ -67,15 +79,14 @@ def index():
     form = SecureForm()
     if form.validate_on_submit():
         verify_session(form)
+        logger.info("Usuario verificado: %s", session["payload"])
         flash("¡Verificación exitosa!", "success")
         next_url = session.pop("next", None)
         return redirect(next_url or url_for("exito"))
 
     elif form.is_submitted():
-        for field, errors in form.errors.items():
-            label = getattr(getattr(form, field), "label", field).text if hasattr(getattr(form, field), "label") else field
-            for err in errors:
-                flash(f"{label}: {err}", "danger")
+        flash_form_errors(form)
+        logger.warning("Formulario inválido enviado: %s", form.errors)
         flash("Revisa el formulario.", "warning")
         return redirect(url_for("index", _anchor="form"))
 
@@ -106,6 +117,12 @@ def perfil():
 @verified_required
 def reportes():
     return render_template("reportes.html", data=session.get("payload")) # pasamos los datos de sesión al template con data=session.get("payload")
+
+
+@app.route("/healthz")
+def healthz():
+    logger.info("Health check requested")
+    return {"status": "ok", "app": "recaptcha_v2"}, 200
 
 # ----------------- Captchas personalizados -----------------
 @app.route("/captcha_math", methods=["GET", "POST"])  # suma/resta simple

@@ -29,6 +29,12 @@ pip install -r requirements.txt
   - RECAPTCHA_SITE_KEY=tu_clave_publica
   - RECAPTCHA_SECRET_KEY=tu_clave_privada
 
+- 4. Ejecutar la aplicación:
+python app.py
+
+- 5. Verificar el estado de la app:
+  - Abre `http://localhost:8095/healthz`
+
 -------------------------
 
 
