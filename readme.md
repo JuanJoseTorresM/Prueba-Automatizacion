@@ -28,6 +28,17 @@ pip install -r requirements.txt
   - WTF_CSRF_SECRET_KEY=otra_clave_segura
   - RECAPTCHA_SITE_KEY=tu_clave_publica
   - RECAPTCHA_SECRET_KEY=tu_clave_privada
+  - SESSION_COOKIE_SECURE=false
+  - SESSION_LIFETIME_MINUTES=30
+
+- 4. Ejecutar la aplicación:
+python app.py
+
+- 5. Verificar el estado de la app:
+  - Abre `http://localhost:8095/healthz`
+
+- 6. Ejecutar las pruebas automáticas:
+pytest
 
 -------------------------
 
